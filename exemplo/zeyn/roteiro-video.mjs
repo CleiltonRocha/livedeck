@@ -1,5 +1,5 @@
 // Roteiro do vídeo horizontal (≈74 s) que está em docs/:
-//   node skills/apresentacao-html/scripts/record-deck-video.mjs exemplo/zeyn/index.html video.mp4 --steps exemplo/zeyn/roteiro-video.mjs
+//   node skills/livedeck/scripts/record-deck-video.mjs exemplo/zeyn/index.html video.mp4 --steps exemplo/zeyn/roteiro-video.mjs
 // Os números são a ordem no modo filme: 1 é a abertura "O PowerPoint morreu".
 export default async ({ go, wait, move, click, press }) => {
   await go(1); // O PowerPoint morreu.

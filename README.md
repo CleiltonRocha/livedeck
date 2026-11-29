@@ -1,12 +1,14 @@
 <div align="center">
 
-# O PowerPoint morreu.
+# livedeck
 
-**`apresentacao-html`** é uma skill para o [Claude](https://claude.com/claude-code) que monta apresentações como **páginas HTML animadas com GSAP**: com as telas reais do produto, fundos pintados com a interface por cima e conversas que se digitam sozinhas. No fim, ela ainda grava o vídeo da apresentação rodando, pronto para as redes.
+### O PowerPoint morreu. Apresentações agora são vivas.
 
-[**▶ Ver o exemplo ao vivo**](https://cleiltonrocha.github.io/apresentacao-html/) &nbsp;·&nbsp; [Baixar a skill](https://github.com/CleiltonRocha/apresentacao-html/releases/latest) &nbsp;·&nbsp; [Assistir ao vídeo](docs/zeyn-instagram-1920x1080.mp4)
+**livedeck** é uma skill para o [Claude](https://claude.com/claude-code) que monta apresentações como **páginas HTML animadas com GSAP**: com as telas reais do produto, fundos pintados com a interface por cima e conversas que se digitam sozinhas. No fim, ela ainda grava o vídeo da apresentação rodando, pronto para as redes.
 
-<a href="https://cleiltonrocha.github.io/apresentacao-html/"><img src="docs/preview.gif" alt="A apresentação da Zeyn rodando: títulos que entram linha a linha, a janela do app em perspectiva sobre fundo pintado, um celular digitando a conversa" width="100%"></a>
+[**▶ Ver o exemplo ao vivo**](https://cleiltonrocha.github.io/livedeck/) &nbsp;·&nbsp; [Baixar a skill](https://github.com/CleiltonRocha/livedeck/releases/latest) &nbsp;·&nbsp; [Assistir ao vídeo](docs/zeyn-instagram-1920x1080.mp4)
+
+<a href="https://cleiltonrocha.github.io/livedeck/"><img src="docs/preview.gif" alt="A apresentação da Zeyn rodando: títulos que entram linha a linha, a janela do app em perspectiva sobre fundo pintado, um celular digitando a conversa" width="100%"></a>
 
 </div>
 
@@ -31,23 +33,23 @@ E você não arrasta caixinha nenhuma. Conta ao Claude o que quer apresentar, ma
 **Claude Code, como plugin** (recomendado):
 
 ```
-/plugin marketplace add CleiltonRocha/apresentacao-html
-/plugin install apresentacao-html@apresentacao-html
+/plugin marketplace add CleiltonRocha/livedeck
+/plugin install livedeck@livedeck
 ```
 
-**Claude Code, à mão:** copie a pasta `skills/apresentacao-html` para `~/.claude/skills/`.
+**Claude Code, à mão:** copie a pasta `skills/livedeck` para `~/.claude/skills/`.
 
 ```bash
-git clone https://github.com/CleiltonRocha/apresentacao-html.git
-cp -r apresentacao-html/skills/apresentacao-html ~/.claude/skills/
+git clone https://github.com/CleiltonRocha/livedeck.git
+cp -r livedeck/skills/livedeck ~/.claude/skills/
 ```
 
 ```powershell
-git clone https://github.com/CleiltonRocha/apresentacao-html.git
-Copy-Item -Recurse apresentacao-html\skills\apresentacao-html "$env:USERPROFILE\.claude\skills\"
+git clone https://github.com/CleiltonRocha/livedeck.git
+Copy-Item -Recurse livedeck\skills\livedeck "$env:USERPROFILE\.claude\skills\"
 ```
 
-**claude.ai:** baixe o `apresentacao-html.skill` da [página de releases](https://github.com/CleiltonRocha/apresentacao-html/releases/latest) e envie na área de Skills das configurações. No claude.ai ela monta a apresentação; gravar as telas e o vídeo precisa rodar no seu computador, pelo Claude Code.
+**claude.ai:** baixe o `livedeck.skill` da [página de releases](https://github.com/CleiltonRocha/livedeck/releases/latest) e envie na área de Skills das configurações. No claude.ai ela monta a apresentação; gravar as telas e o vídeo precisa rodar no seu computador, pelo Claude Code.
 
 **O que precisa estar instalado** para gravar telas, conferir slides e gravar o vídeo: Node 18 ou mais novo, [ffmpeg](https://ffmpeg.org/download.html), Google Chrome e o Playwright (`npm i -D playwright` na pasta onde for trabalhar).
 
@@ -66,7 +68,7 @@ Com o site, o Claude lê as páginas (o que o produto faz, planos, perguntas), p
 ## Como é por dentro
 
 ```
-skills/apresentacao-html/
+skills/livedeck/
 ├── SKILL.md                      o fluxo: pedir material, roteiro, montar, conferir, entregar
 ├── assets/template/              o ponto de partida de toda apresentação
 │   ├── index.html                um exemplo de cada tipo de slide
@@ -108,12 +110,12 @@ Gravar a tela "ao vivo" perde quadros sempre que o navegador atrasa, e o vídeo 
 
 [`exemplo/zeyn/`](exemplo/zeyn/) é uma apresentação real de 17 slides da [Zeyn](https://zeyn.app.br), agentes de IA no WhatsApp para pequenas empresas. Tem as telas gravadas do produto sobre fundos pintados, uma conversa por ramo (salão, imobiliária, delivery, clínica) com o que o agente faz por trás, notificações chegando de madrugada, a origem do anúncio indo até o CRM, uma grade com tudo, planos e o fecho. No modo vídeo (`?filme`), ganha a abertura "O PowerPoint morreu." e o fecho que mostra o código.
 
-[**Abrir ao vivo**](https://cleiltonrocha.github.io/apresentacao-html/) ou, local, abra `exemplo/zeyn/index.html` no navegador.
+[**Abrir ao vivo**](https://cleiltonrocha.github.io/livedeck/) ou, local, abra `exemplo/zeyn/index.html` no navegador.
 
 O vídeo em [`docs/`](docs/) foi gerado assim:
 
 ```bash
-node skills/apresentacao-html/scripts/record-deck-video.mjs exemplo/zeyn/index.html video.mp4 \
+node skills/livedeck/scripts/record-deck-video.mjs exemplo/zeyn/index.html video.mp4 \
   --steps exemplo/zeyn/roteiro-video.mjs
 ```
 
@@ -139,6 +141,6 @@ Feito por [Cleilton Rocha](https://github.com/CleiltonRocha) com o Claude Code.
 <details>
 <summary><b>English</b></summary>
 
-**`apresentacao-html`** is a Claude skill that builds presentations as animated HTML pages (GSAP) instead of slides: real product recordings on painted backdrops, chats that type themselves, tabs, counters, zoom and a clean fullscreen. It delivers an editable folder, a single offline HTML file and, on request, a smooth 60 fps video of the deck playing (rendered frame by frame with a virtual clock). Install in Claude Code with `/plugin marketplace add CleiltonRocha/apresentacao-html` and `/plugin install apresentacao-html@apresentacao-html`. The skill and its prompts are written in Portuguese; it works in any language you ask in.
+**livedeck** is a Claude skill that builds presentations as animated HTML pages (GSAP) instead of slides: real product recordings on painted backdrops, chats that type themselves, tabs, counters, zoom and a clean fullscreen. It delivers an editable folder, a single offline HTML file and, on request, a smooth 60 fps video of the deck playing (rendered frame by frame with a virtual clock). Install in Claude Code with `/plugin marketplace add CleiltonRocha/livedeck` and `/plugin install livedeck@livedeck`. The skill and its prompts are written in Portuguese; it works in any language you ask in.
 
 </details>

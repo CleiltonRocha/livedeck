@@ -1,9 +1,9 @@
 ---
-name: apresentacao-html
+name: livedeck
 description: Cria apresentações em HTML que substituem o PowerPoint — uma página animada com GSAP, com as telas reais do produto gravadas em vídeo, fundos em gradiente com a interface por cima, conversas que se digitam sozinhas, abas, contadores, zoom e tela cheia sem controles. Entrega a pasta editável, um arquivo .html único que abre offline e, se pedirem, um vídeo horizontal ou vertical da apresentação rodando para Instagram, LinkedIn ou YouTube. Use sempre que pedirem apresentação, deck, slides, pitch, demo de produto, proposta comercial visual, material de vendas, apresentação a partir de um site ou de um material enviado, "apresentação animada", "em HTML", "com GSAP", "no lugar do PowerPoint/Keynote/Canva", ou um vídeo mostrando um produto em forma de slides — mesmo que não digam "HTML". Não use quando pedirem explicitamente um arquivo .pptx, .key ou Google Slides.
 ---
 
-# Apresentação em HTML
+# livedeck — apresentações vivas em HTML
 
 O resultado é uma página, não um arquivo de slides: o texto entra linha a linha, a gravação do produto toca dentro de uma janela que se levanta em perspectiva, o celular digita a conversa e o clique amplia o vídeo. Quem assiste percebe que não é PowerPoint nos primeiros dois segundos, e essa é a função da skill.
 
@@ -19,7 +19,7 @@ A base está pronta em `assets/template/` (motor, estilos e um exemplo de cada t
 
 Os scripts precisam de Node 18 ou mais novo, do ffmpeg no PATH, do Google Chrome e do Playwright instalado na pasta onde eles rodam (`npm i -D playwright`; fora de um projeto, crie uma pasta de trabalho com `npm init -y` antes). Confira com `node -v` e `ffmpeg -version` e instale o que faltar antes de gravar.
 
-Nos comandos abaixo, `<skill>` é a pasta desta skill (no Claude Code, `${CLAUDE_SKILL_DIR}`; instalada à mão, `~/.claude/skills/apresentacao-html`).
+Nos comandos abaixo, `<skill>` é a pasta desta skill (no Claude Code, `${CLAUDE_SKILL_DIR}`; instalada à mão, `~/.claude/skills/livedeck`).
 
 ## Fluxo
 
