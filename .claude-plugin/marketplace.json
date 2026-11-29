@@ -1,0 +1,12 @@
+{
+  "name": "apresentacao-html",
+  "description": "Apresentações em HTML animadas com GSAP, no lugar do PowerPoint.",
+  "owner": { "name": "Cleilton Rocha" },
+  "plugins": [
+    {
+      "name": "apresentacao-html",
+      "source": "./",
+      "description": "Monta apresentações como páginas HTML animadas, com as telas reais do produto, e grava o vídeo da apresentação rodando."
+    }
+  ]
+}

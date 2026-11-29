@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeyn · Agentes de IA no WhatsApp da sua empresa</title>
+<meta name="description" content="A Zeyn atende, agenda, qualifica, organiza as vendas e vai atrás de cliente novo no WhatsApp oficial da sua empresa.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 146 156'%3E%3Cpath fill='%23121211' d='M8.85 147.89c-10.9-9.9-11.71-26.76-1.81-37.66L99.2 8.74c9.9-10.9 26.76-11.71 37.66-1.82 10.9 9.9 11.71 26.76 1.81 37.66L46.51 146.08c-9.9 10.9-26.76 11.71-37.66 1.81z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="deck.css">
+<style>
+/* ── Vitrine de recurso: texto à esquerda, o app no canto inferior direito ── */
+.feat{display:grid;grid-template-columns:420px 1fr;gap:64px;height:100%}
+.feat > .txt{align-self:center;display:flex;flex-direction:column;gap:0}
+.feat .show{align-self:end;margin:0 -96px -60px 0;border-radius:24px 0 0 0}
+.feat .show-in{padding:56px 0 0 64px}
+.feat .win{border-radius:14px 0 0 0}
+.feat.rev{grid-template-columns:1fr 420px}
+.feat.rev > .txt{order:2}
+.feat.rev .show{margin:0 0 -60px -96px;border-radius:0 24px 0 0}
+.feat.rev .show-in{padding:56px 64px 0 0}
+.feat.rev .win{border-radius:0 14px 0 0}
+.feat .bul{margin-top:30px}
+.over{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 24px 50px -16px rgb(18 18 17/.35),0 4px 12px -4px rgb(18 18 17/.15);font-size:14.5px;white-space:nowrap}
+.over small{display:block;font-size:12.5px;color:var(--muted)}
+.over .face{width:36px;height:36px;border-radius:99px;object-fit:cover;flex:none}
+
+/* ── Capa ── */
+#s-capa{padding:0}
+.cap-txt{position:absolute;left:96px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center;gap:26px;z-index:2}
+.cap-brand{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:500}
+.cap-brand svg{width:24px;height:26px;fill:var(--ink)}
+.cap-brand .sep{width:1px;height:18px;background:var(--line-2)}
+.cap-brand span{color:var(--muted);font-weight:400}
+.cap-show{position:absolute;right:0;top:64px;width:860px;height:836px;border-radius:28px 0 0 0}
+.cap-show .show-in{padding:64px 0 0 70px}
+.cap-show .win{border-radius:14px 0 0 0}
+.cap-phone{position:absolute;left:712px;top:430px;width:300px;height:600px;transform:rotate(-4deg);z-index:4}
+.cap-phone .phone{width:300px;height:600px;border-radius:40px;padding:9px}
+.cap-phone .scr{border-radius:32px}
+.hint{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--faint)}
+.hint kbd{margin-left:6px}.hint kbd:first-child{margin-left:0}
+
+/* ── Problema ── */
+.lock{position:relative;width:390px;height:780px;border-radius:52px;background:#0F0F0E;padding:12px;box-shadow:0 50px 90px -30px rgb(18 18 17/.45)}
+.lock .scr{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;background:radial-gradient(120% 80% at 20% 10%,#3B2F5E 0%,transparent 55%),radial-gradient(120% 90% at 90% 90%,#1F4D45 0%,transparent 60%),#15141A;color:#fff;padding:70px 16px 16px}
+.lock .clock{text-align:center;font-size:84px;font-weight:400;letter-spacing:-.04em;line-height:1}
+.lock .day{text-align:center;font-size:16px;color:rgb(255 255 255/.75);margin-top:6px}
+.notes{margin-top:34px;display:flex;flex-direction:column;gap:8px}
+.note{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;background:rgb(255 255 255/.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:11px 12px;font-size:13.5px;line-height:1.35}
+.note .wa{width:36px;height:36px;border-radius:10px;background:#25D366;display:grid;place-items:center}
+.note b{display:flex;justify-content:space-between;font-weight:500}
+.note b em{font-style:normal;font-weight:400;color:rgb(255 255 255/.6);font-size:12px}
+.note .ok{display:none;margin-top:5px;font-size:12px;color:#B7F7A8}
+.note.done .ok{display:flex;align-items:center;gap:5px}
+.badge-count{position:absolute;right:26px;top:22px;min-width:30px;height:30px;padding:0 9px;border-radius:99px;background:#FF3B30;color:#fff;font-size:15px;font-weight:500;display:grid;place-items:center}
+
+/* ── Nasce ── */
+.steps3{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+.step3{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--panel)}
+.step3 .n{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.step3 b{display:block;font-size:16.5px}
+.step3 small{font-size:14px;color:var(--muted)}
+
+/* ── Conversa por ramo ── */
+.uses-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.uses .panels{margin-top:30px;height:640px}
+.use{display:grid;grid-template-columns:330px 1fr 1fr;gap:48px;align-items:start}
+.use .phone{width:330px;height:640px;border-radius:42px;padding:10px}
+.use .scr{border-radius:33px}
+.use .meta{display:flex;flex-direction:column;gap:16px}
+.use .meta h3{font-size:30px;font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.use .facts{display:flex;flex-direction:column;gap:10px}
+.fact{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:14px;padding:13px 16px;font-size:15px}
+.fact small{display:block;font-size:12.5px;color:var(--muted)}
+.heat{display:inline-flex;align-items:center;gap:8px}
+.heat i{width:9px;height:9px;border-radius:99px}
+
+/* ── Origem ── */
+.orig{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:44px;align-items:center}
+.orig .rail{position:absolute;left:12%;right:12%;top:50%;height:2px;background:var(--line);z-index:0}
+.orig .rail b{position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:99px;background:var(--accent);box-shadow:0 0 0 4px rgb(212 255 63/.3)}
+.ocard{position:relative;z-index:1;background:#fff;border-radius:20px;box-shadow:var(--sh-card),0 0 0 1px var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.ad-img{height:190px;border-radius:12px;background:url(media/backdrops/schedule.webp) center/cover;position:relative;overflow:hidden}
+.ad-img span{position:absolute;left:14px;bottom:14px;color:#fff;font-size:22px;font-weight:500;letter-spacing:-.02em;text-shadow:0 2px 10px rgb(0 0 0/.35)}
+.ad-btn{height:40px;border-radius:10px;background:#25D366;color:#fff;font-weight:500;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px}
+.ref{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--panel);border-radius:8px;padding:5px 9px;align-self:flex-start}
+.deal-mini{background:var(--panel);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.deal-mini b{font-size:15px}
+.deal-mini .row{gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+
+/* ── Prospecção (duas gravações) ── */
+.pip{position:absolute;left:-70px;bottom:46px;width:420px;z-index:3}
+.pip .win{border-radius:12px;box-shadow:0 34px 70px -20px rgb(0 0 0/.55)}
+
+/* ── Inteligência ── */
+.ask{position:absolute;left:470px;top:250px;z-index:4;background:var(--ink);color:#fff;border-radius:18px 18px 4px 18px;padding:16px 20px;font-size:19px;letter-spacing:-.01em;box-shadow:0 30px 60px -20px rgb(0 0 0/.45);max-width:420px}
+
+/* ── Tudo num lugar ── */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;margin-top:36px}
+.tile{background:var(--panel);border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.tile b{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.tile p{font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:4px}
+.tile .ico{background:#fff}
+.tile.big{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fff}
+.tile.big p{color:#A9A6A0}
+.tile.wide{grid-column:span 2}
+.tile.photo{background:linear-gradient(180deg,rgb(0 0 0/.05),rgb(0 0 0/.55)),url(media/backdrops/radar.webp) center/cover;color:#fff}
+.tile.photo p{color:rgb(255 255 255/.85)}
+.kanban{display:flex;gap:8px;align-items:flex-start;height:64px}
+.kanban .col{flex:1;display:flex;flex-direction:column;gap:6px}
+.kanban .col i{display:block;height:14px;border-radius:5px;background:#2A2927}
+.kanban .col i.lit{background:var(--accent)}
+
+/* ── Oficial ── */
+.official{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.official .card{display:flex;gap:16px;align-items:flex-start;padding:24px}
+
+/* ── Planos ── */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.plan{border-radius:22px;background:var(--panel);padding:26px;display:flex;flex-direction:column;gap:18px;min-height:370px}
+.plan h4{font-size:19px;font-weight:500}
+.plan .price{font-size:52px;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.plan .price small{font-size:16px;color:var(--muted);letter-spacing:0;margin-left:4px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-2)}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{margin-top:2px;flex:none}
+.plan.hi{background:var(--ink);color:#fff}
+.plan.hi ul{color:#D6D3CD}.plan.hi .price small{color:#A9A6A0}
+.plan .note2{margin-top:auto;font-size:13px;color:var(--muted)}
+.plan.hi .note2{color:#A9A6A0}
+
+/* ── Fim e filme ── */
+.code{background:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgb(18 18 17/.5)}
+.code-bar{height:40px;display:flex;align-items:center;gap:7px;padding:0 16px;background:#1D1D1B}
+.code-bar i{width:11px;height:11px;border-radius:99px;background:#3A3936}
+.code-bar span{margin-left:12px;font-size:12.5px;color:#8C8984}
+.code-in{padding:24px 28px;font-family:var(--mono);font-size:16.5px;line-height:1.75;color:#E8E6E1;white-space:nowrap}
+.code .tg{color:#F472B6}.code .at{color:#93C5FD}.code .st{color:#BEF264}.code .cm{color:#7D7A75}
+
+.fan{position:absolute;right:-60px;top:110px;width:760px;height:700px;pointer-events:none}
+.fw{position:absolute;width:600px}
+.fw-t{transform:perspective(1800px) rotateY(-20deg) rotateX(8deg) rotateZ(var(--r));transform-origin:50% 50%}
+.fw .win{box-shadow:0 50px 90px -30px rgb(0 0 0/.75),0 0 0 1px rgb(255 255 255/.06);cursor:default}
+
+.end-big{font-size:96px;line-height:.98;letter-spacing:-.045em;font-weight:500}
+.film-big{font-size:150px;line-height:.92;letter-spacing:-.05em;font-weight:500}
+.strike{position:relative;display:inline-block}
+.strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:10px;border-radius:6px;background:var(--accent);transform:scaleX(var(--k,0));transform-origin:left}
+</style>
+</head>
+<body data-brand="Zeyn" data-wipe>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 146 156"><path d="M8.85 147.89c-10.9-9.9-11.71-26.76-1.81-37.66L99.2 8.74c9.9-10.9 26.76-11.71 37.66-1.82 10.9 9.9 11.71 26.76 1.81 37.66L46.51 146.08c-9.9 10.9-26.76 11.71-37.66 1.81z"/><path d="M.15 40.77c.02 3.37 2.77 6.12 6.1 5.67a46.6 46.6 0 0 0 11.73-3.2 46.3 46.3 0 0 0 25.1-25.31 46.4 46.4 0 0 0 3.1-11.76c.42-3.34-2.36-6.07-5.73-6.05L6.07.27C2.7.28-.01 3.02 0 6.39z"/><path d="M145.72 114.48c0-3.37-2.75-6.13-6.09-5.68a46.6 46.6 0 0 0-11.74 3.17 46.3 46.3 0 0 0-25.14 25.26 46.4 46.4 0 0 0-3.12 11.75c-.43 3.34 2.35 6.07 5.71 6.06l34.38-.08c3.37-.01 6.09-2.74 6.08-6.11z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.8a8.3 8.3 0 0 1-12.2 7.3L4 20l1.1-4A8.3 8.3 0 1 1 20.5 11.8z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5M12 3.5C9.6 5.9 8.4 8.7 8.4 12s1.2 6.1 3.6 8.5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.8 6-5.8s6 2.5 6 5.8M15.8 4.9a3.2 3.2 0 0 1 0 6.2M21 20c0-2.7-1.7-4.9-4.2-5.6"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2.5L4.5 14H11l-1 7.5L18.5 10H12z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.7 4.8 4.8 1.7-4.8 1.7L12 16.5l-1.7-4.8L5.5 10l4.8-1.7zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></symbol>
+    <symbol id="i-api" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.6 6.6a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.4-2.9 8.2-7 9.8-4.1-1.6-7-5.4-7-9.8V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.2"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V5M15 20v-9M20 20v-4"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="currentColor" stroke="none"/><path d="M9.2 8.2c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.2 2.2.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.2-.8 1.5-.6.4-1.5.5-3-.1a8.6 8.6 0 0 1-3.8-3.6c-.6-1.1-.7-2-.3-2.7z" fill="#fff" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<div class="deck-device">
+<main class="deck-sheet">
+
+<!-- FILME · ABERTURA ─────────────────────────────────────── -->
+<section class="slide dark mid" id="f-open" data-film="only" data-title="O PowerPoint morreu" data-section="Abertura" data-dur="4.6">
+  <span class="eyebrow" data-r><i style="--c:var(--accent)"></i>Um aviso antes de começar</span>
+  <h1 class="film-big mt24">O <span class="strike" id="pp">PowerPoint</span><br>morreu.</h1>
+  <p class="lead mt32" data-r style="font-size:26px;max-width:900px">O que você vai ver não é um slide. É uma página: anima, toca a gravação do produto e responde ao clique.</p>
+</section>
+
+<!-- 01 · CAPA ───────────────────────────────────────────── -->
+<section class="slide" id="s-capa" data-title="Capa" data-section="Abertura" data-dur="6.5">
+  <div class="cap-txt">
+    <div class="cap-brand" data-r><svg><use href="#logo"/></svg>Zeyn<span class="sep"></span><span>Agentes de IA no WhatsApp</span></div>
+    <h1 class="t-hero split" style="font-size:76px">Seu WhatsApp, atendido por agentes de IA.</h1>
+    <p class="lead" data-r style="max-width:540px">Responde, agenda, qualifica e organiza as vendas sozinho, no número oficial da sua empresa. A sua equipe entra quando é com ela.</p>
+    <div class="row g12" data-r><span class="btn btn-accent">Comece pelo raio-x grátis<svg class="ic s trail"><use href="#i-arrow"/></svg></span><span class="btn btn-line">zeyn.app.br</span></div>
+    <div class="hint" data-r><kbd>→</kbd> avançar <kbd>G</kbd> índice <kbd>F</kbd> tela cheia</div>
+  </div>
+  <figure class="show cap-show" data-zoom>
+    <img class="show-bg" src="media/backdrops/agent.webp" alt="" data-depth="1">
+    <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><video muted playsinline loop preload="auto" data-src="media/film/agent.mp4" poster="media/film/agent.webp"></video><div class="win-prog"><b></b></div></div></div></div>
+  </figure>
+  <div class="cap-phone" data-r="scale" data-delay="0.5"><div data-depth="3"><div class="phone"><div class="scr">
+    <div class="ph-top"><div class="ph-av">A</div><div><b>Ateliê Café</b><small>Conta comercial</small></div></div>
+    <div class="ph-body">
+      <div class="b out">Oi! Tem mesa pra 4 no brunch de domingo?<span class="tm">23:47</span></div>
+      <div class="b in">Tem sim! 10h ou 11h30. Qual fica melhor?<span class="tm">23:47</span></div>
+      <div class="b out">11h30<span class="tm">23:48</span></div>
+      <div class="b in">Reservado: domingo, 11h30, mesa para 4. Te lembro antes do horário.<span class="tm">23:48</span></div>
+    </div>
+  </div></div></div></div>
+  <div class="over" style="left:950px;top:742px;z-index:5" data-r="left" data-delay="0.9"><div data-float="7" class="row g12" style="align-items:center"><div class="orb" style="--sz:30px"></div><div>Respondeu às 23:47<small>sem ninguém acordado</small></div></div></div>
+</section>
+
+<!-- 02 · PROBLEMA ───────────────────────────────────────── -->
+<section class="slide" id="s-problem" data-title="Quem responde primeiro leva" data-section="Abertura" data-dur="7">
+  <div style="display:grid;grid-template-columns:1fr 390px;gap:110px;height:100%;align-items:center">
+    <div class="col">
+      <span class="eyebrow" data-r><i style="--c:var(--red)"></i>O problema</span>
+      <h2 class="t-xl split mt16">Quem responde primeiro leva o cliente.</h2>
+      <p class="lead mt24" data-r style="max-width:640px">O cliente escreve quando pode: de noite, no fim de semana, no meio do expediente. Cada mensagem parada é um cliente esfriando, ou indo para o concorrente que respondeu antes.</p>
+      <div class="grid-3 mt40" style="max-width:820px">
+        <div class="card tone" data-r><div class="ico"><svg class="ic"><use href="#i-zap"/></svg></div><h4 class="mt16">Responde na hora</h4><p>A qualquer hora, com o que o seu negócio sabe.</p></div>
+        <div class="card tone" data-r><div class="ico"><svg class="ic"><use href="#i-cal"/></svg></div><h4 class="mt16">Resolve de verdade</h4><p>Marca horário, qualifica e anota o pedido.</p></div>
+        <div class="card tone" data-r><div class="ico"><svg class="ic"><use href="#i-users"/></svg></div><h4 class="mt16">Sem mais gente</h4><p>A equipe entra só quando é com ela.</p></div>
+      </div>
+    </div>
+    <div class="lock" data-r="scale"><div class="scr">
+      <span class="badge-count" id="pb-count">0</span>
+      <div class="clock" id="pb-clock">23:47</div>
+      <div class="day">sábado, 22 de novembro</div>
+      <div class="notes" id="pb-notes"></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 03 · NASCE ──────────────────────────────────────────── -->
+<section class="slide" id="s-born" data-title="O agente nasce do seu WhatsApp" data-section="Como funciona" data-dur="7">
+  <div class="feat">
+    <div class="txt">
+      <span class="eyebrow" data-r><i style="--c:var(--violet)"></i>Começo em minutos</span>
+      <h2 class="t-m split mt16">O agente nasce do seu WhatsApp.</h2>
+      <div class="steps3">
+        <div class="step3" data-r><span class="n"><svg class="ic"><use href="#i-pin"/></svg></span><div><b>Ache o negócio no Google</b><small>Horário e endereço vêm do cadastro.</small></div></div>
+        <div class="step3" data-r><span class="n"><svg class="ic"><use href="#i-globe"/></svg></span><div><b>A Zeyn lê o seu site</b><small>Serviços, preços e perguntas.</small></div></div>
+        <div class="step3" data-r><span class="n"><svg class="ic"><use href="#i-wa"/></svg></span><div><b>Conecte o WhatsApp</b><small>O histórico mostra como você atende.</small></div></div>
+      </div>
+      <p class="body mt24" data-r>Você confere uma folha já preenchida e liga. <b>O raio-x do WhatsApp é grátis e não pede cartão.</b></p>
+    </div>
+    <figure class="show" data-zoom>
+      <img class="show-bg" src="media/backdrops/onboarding.webp" alt="" data-depth="1">
+      <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><video muted playsinline loop preload="none" data-src="media/film/onboarding.mp4" poster="media/film/onboarding.webp"></video><div class="win-prog"><b></b></div></div></div></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 04 · CONVERSA POR RAMO ──────────────────────────────── -->
+<section class="slide uses" id="s-uses" data-title="Uma conversa de verdade" data-section="Como funciona" data-dur="11">
+  <div class="uses-head">
+    <div class="col">
+      <span class="eyebrow" data-r><i style="--c:var(--green)"></i>Ao vivo</span>
+      <h2 class="t-m split mt16">Uma conversa de verdade, em qualquer ramo.</h2>
+    </div>
+    <div class="tabs" data-tabs="uses" data-auto="10" data-r><button>Salão</button><button>Imobiliária</button><button>Delivery</button><button>Clínica</button></div>
+  </div>
+  <div class="panels" data-panels="uses">
+    <div class="use">
+      <div class="phone"><div class="scr"><div class="ph-top"><div class="ph-av">S</div><div><b>Studio Navalha</b><small>Duda · agente de IA</small></div></div><div class="ph-body" data-chat="chat-salao"></div><div class="ph-in"><span>Mensagem</span><i></i></div></div></div>
+      <div class="meta"><span class="small">O que a Duda faz por trás</span><ol class="trail" data-trail>
+        <li><span class="no">1</span><div><b>Entendendo o pedido</b><small>corte · sábado de manhã</small></div></li>
+        <li><span class="no">2</span><div><b>Consultando a agenda</b><small>9:00 e 10:30 livres</small></div></li>
+        <li><span class="no">3</span><div><b>Marcando o horário</b><small>sábado, 10:30</small></div></li>
+        <li><span class="no">4</span><div><b>Guardando na memória</b><small>prefere sábado de manhã</small></div></li></ol></div>
+      <div class="meta"><h3>Agendamento</h3><div class="facts"><div class="fact"><svg class="ic"><use href="#i-cal"/></svg><div>Horário marcado na agenda<small>com lembrete antes</small></div></div><div class="fact"><svg class="ic"><use href="#i-spark"/></svg><div>Memória do cliente<small>“prefere sábado de manhã”</small></div></div></div></div>
+    </div>
+    <div class="use">
+      <div class="phone"><div class="scr"><div class="ph-top"><div class="ph-av">C</div><div><b>Casa Prima Imóveis</b><small>Bia · agente de IA</small></div></div><div class="ph-body" data-chat="chat-imob"></div><div class="ph-in"><span>Mensagem</span><i></i></div></div></div>
+      <div class="meta"><span class="small">O que a Bia faz por trás</span><ol class="trail" data-trail>
+        <li><span class="no">1</span><div><b>Buscando no catálogo</b><small>2 quartos · Pinheiros · disponível</small></div></li>
+        <li><span class="no">2</span><div><b>Começando a qualificação</b><small>objetivo e prazo</small></div></li>
+        <li><span class="no">3</span><div><b>Qualificando o lead</b><small>morar · até março · quente</small></div></li>
+        <li><span class="no">4</span><div><b>Transferindo</b><small>Vendas · com o resumo</small></div></li></ol></div>
+      <div class="meta"><h3>Qualificação de leads</h3><div class="facts"><div class="fact"><span class="heat"><i style="background:var(--amber)"></i>Morno</span><svg class="ic s"><use href="#i-arrow"/></svg><span class="heat"><i style="background:var(--red)"></i>Quente</span></div><div class="fact"><svg class="ic"><use href="#i-users"/></svg><div>Com a equipe de Vendas<small>a corretora já recebe o resumo</small></div></div></div></div>
+    </div>
+    <div class="use">
+      <div class="phone"><div class="scr"><div class="ph-top"><div class="ph-av">V</div><div><b>Cozinha da Vó Neide</b><small>Nina · agente de IA</small></div></div><div class="ph-body" data-chat="chat-deliv"></div><div class="ph-in"><span>Mensagem</span><i></i></div></div></div>
+      <div class="meta"><span class="small">O que a Nina faz por trás</span><ol class="trail" data-trail>
+        <li><span class="no">1</span><div><b>Buscando no catálogo</b><small>marmita do dia · R$ 26</small></div></li>
+        <li><span class="no">2</span><div><b>Conferindo o horário</b><small>pedidos até 12:00</small></div></li>
+        <li><span class="no">3</span><div><b>Resumindo o pedido</b><small>2 marmitas · retirada 12:30</small></div></li>
+        <li><span class="no">4</span><div><b>Transferindo</b><small>Caixa · pedido pronto</small></div></li></ol></div>
+      <div class="meta"><h3>Pedidos</h3><div class="facts"><div class="fact"><svg class="ic"><use href="#i-doc"/></svg><div>Pedido montado<small>2 marmitas · retirada 12:30</small></div></div><div class="fact"><svg class="ic"><use href="#i-users"/></svg><div>Com o caixa<small>que confirma com o cliente</small></div></div></div></div>
+    </div>
+    <div class="use">
+      <div class="phone"><div class="scr"><div class="ph-top"><div class="ph-av">C</div><div><b>Clínica Sorriso Vivo</b><small>Clara · agente de IA</small></div></div><div class="ph-body" data-chat="chat-clin"></div><div class="ph-in"><span>Mensagem</span><i></i></div></div></div>
+      <div class="meta"><span class="small">O que a Clara faz por trás</span><ol class="trail" data-trail>
+        <li><span class="no">1</span><div><b>Buscando no conhecimento</b><small>clareamento · valor na avaliação</small></div></li>
+        <li><span class="no">2</span><div><b>Consultando a agenda</b><small>quinta · 14:00 livre</small></div></li>
+        <li><span class="no">3</span><div><b>Marcando a avaliação</b><small>quinta, 14:00</small></div></li></ol></div>
+      <div class="meta"><h3>Avaliação</h3><div class="facts"><div class="fact"><span class="heat"><i style="background:var(--amber)"></i>Morno</span><svg class="ic s"><use href="#i-arrow"/></svg><span class="heat"><i style="background:var(--red)"></i>Quente</span></div><div class="fact"><svg class="ic"><use href="#i-cal"/></svg><div>Avaliação marcada<small>quinta, 14:00</small></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · FICHA DO AGENTE ────────────────────────────────── -->
+<section class="slide" id="s-agent" data-title="Uma ficha, não um prompt" data-section="Como funciona" data-dur="6">
+  <div class="feat rev">
+    <div class="txt">
+      <span class="eyebrow" data-r><i style="--c:var(--violet)"></i>O agente</span>
+      <h2 class="t-m split mt16">Uma ficha, não um prompt.</h2>
+      <ul class="bul">
+        <li data-r><span><b>Tom de voz, serviços e preços,</b> horários e perguntas frequentes, em campos.</span></li>
+        <li data-r><span><b>Para quem transferir</b> e quando: a palavra que chama uma pessoa, os assuntos da equipe.</span></li>
+        <li data-r><span><b>Experimente como cliente</b> antes de ligar, com a ficha que está na tela.</span></li>
+      </ul>
+    </div>
+    <figure class="show" data-zoom>
+      <img class="show-bg" src="media/backdrops/agent.webp" alt="" data-depth="1" style="filter:hue-rotate(40deg)">
+      <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><video muted playsinline loop preload="none" data-src="media/film/agent.mp4" poster="media/film/agent.webp"></video><div class="win-prog"><b></b></div></div></div></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 06 · CAIXA DE ENTRADA ───────────────────────────────── -->
+<section class="slide" id="s-inbox" data-title="A equipe entra quando é com ela" data-section="Atender" data-dur="6">
+  <div class="feat">
+    <div class="txt">
+      <span class="eyebrow" data-r><i style="--c:var(--orange)"></i>Caixa de entrada</span>
+      <h2 class="t-m split mt16">A equipe entra quando é com ela.</h2>
+      <ul class="bul">
+        <li data-r><span><b>Departamentos</b> com caixa própria: Vendas, Financeiro, Suporte.</span></li>
+        <li data-r><span>O agente transfere <b>com o resumo</b>; ninguém pergunta tudo de novo.</span></li>
+        <li data-r><span>Rodízio na equipe, nota interna e <b>“Sugerir resposta”</b>.</span></li>
+      </ul>
+    </div>
+    <figure class="show" data-zoom>
+      <img class="show-bg" src="media/backdrops/inbox.webp" alt="" data-depth="1">
+      <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><video muted playsinline loop preload="none" data-src="media/film/inbox.mp4" poster="media/film/inbox.webp"></video><div class="win-prog"><b></b></div></div></div></div>
+    </figure>
+  </div>
+  <div class="over" style="left:470px;top:640px" data-r="left" data-delay="0.8"><div data-float class="row g12" style="align-items:center"><img class="face" src="media/people/carolina.webp" alt=""><div>Transferido para Vendas<small>com o resumo da conversa</small></div></div></div>
+</section>
+
+<!-- 07 · AGENDA ─────────────────────────────────────────── -->
+<section class="slide" id="s-schedule" data-title="Marca, lembra e libera o horário" data-section="Atender" data-dur="6">
+  <div class="feat rev">
+    <div class="txt">
+      <span class="eyebrow" data-r><i style="--c:var(--blue)"></i>Agenda</span>
+      <h2 class="t-m split mt16">Marca, lembra e libera o horário.</h2>
+      <ul class="bul">
+        <li data-r><span>Confere a agenda e <b>marca na própria conversa</b>.</span></li>
+        <li data-r><span><b>Lembrete antes do horário</b>, pedindo a confirmação.</span></li>
+        <li data-r><span>Cancelou pelo WhatsApp? <b>O horário volta para a agenda.</b></span></li>
+      </ul>
+    </div>
+    <figure class="show" data-zoom>
+      <img class="show-bg" src="media/backdrops/schedule.webp" alt="" data-depth="1">
+      <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><video muted playsinline loop preload="none" data-src="media/film/schedule.mp4" poster="media/film/schedule.webp"></video><div class="win-prog"><b></b></div></div></div></div>
+    </figure>
+  </div>
+  <div class="over" style="right:560px;top:660px" data-r="right" data-delay="0.8"><div data-float class="row g12" style="align-items:center"><span class="ico" style="background:var(--panel)"><svg class="ic"><use href="#i-cal"/></svg></span><div>Lembrete enviado<small>brunch amanhã às 11h30 · confirmado</small></div></div></div>
+</section>
+
+<!-- 08 · NEGÓCIOS ───────────────────────────────────────── -->
+<section class="slide" id="s-deals" data-title="O funil se organiza sozinho" data-section="Vender" data-dur="6.5">
+  <div class="feat">
+    <div class="txt">
+      <span class="eyebrow" data-r><i style="--c:var(--amber)"></i>Negócios</span>
+      <h2 class="t-m split mt16">O funil de vendas se organiza sozinho.</h2>
+      <ul class="bul">
+        <li data-r><span>Quem escreve pela primeira vez <b>vira um cartão</b>, com a origem.</span></li>
+        <li data-r><span>A Lia lê a conversa e <b>anota valor, resumo e a próxima tarefa</b>.</span></li>
+        <li data-r><span><b>A Lia move, pessoas decidem:</b> ganho e perdido são sempre de alguém.</span></li>
+      </ul>
+    </div>
+    <figure class="show" data-zoom>
+      <img class="show-bg" src="media/backdrops/deals.webp" alt="" data-depth="1">
+      <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><video muted playsinline loop preload="none" data-src="media/film/deals.mp4" poster="media/film/deals.webp"></video><div class="win-prog"><b></b></div></div></div></div>
+    </figure>
+  </div>
+  <div class="over" style="left:470px;top:620px" data-r="left" data-delay="0.8"><div data-float class="row g12" style="align-items:center"><div class="orb" style="--sz:30px"></div><div>Lia moveu para Em conversa<small>Evento corporativo · R$ 4.800</small></div></div></div>
+</section>
+
+<!-- 09 · AUTOMAÇÕES ─────────────────────────────────────── -->
+<section class="slide" id="s-auto" data-title="O seu ManyChat, no WhatsApp" data-section="Vender" data-dur="7">
+  <div class="feat rev">
+    <div class="txt">
+      <span class="eyebrow" data-r><i style="--c:var(--pink)"></i>Automações</span>
+      <h2 class="t-m split mt16">O seu ManyChat, dentro do WhatsApp.</h2>
+      <ul class="bul">
+        <li data-r><span>Dispara por <b>palavra-chave, anúncio ou primeira mensagem</b>, com link e QR code.</span></li>
+        <li data-r><span>Botões, <b>etiquetas</b> e aviso para o time, numa conversa curta.</span></li>
+        <li data-r><span>Termina <b>na IA com um objetivo</b>, na equipe ou numa mensagem. Sem gastar IA no caminho.</span></li>
+      </ul>
+    </div>
+    <figure class="show" data-zoom>
+      <img class="show-bg" src="media/backdrops/campaign.webp" alt="" data-depth="1" style="filter:hue-rotate(-30deg)">
+      <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><video muted playsinline loop preload="none" data-src="media/film/automations.mp4" poster="media/film/automations.webp"></video><div class="win-prog"><b></b></div></div></div></div>
+    </figure>
+  </div>
+  <div class="over" style="right:560px;top:660px" data-r="right" data-delay="0.8"><div data-float class="row g12" style="align-items:center"><span class="ico" style="background:var(--panel)"><svg class="ic"><use href="#i-tag"/></svg></span><div>#veio-do-anuncio<small>38 pessoas em 7 dias</small></div></div></div>
+</section>
+
+<!-- 10 · ORIGEM ─────────────────────────────────────────── -->
+<section class="slide mid" id="s-origin" data-title="De qual anúncio veio cada cliente" data-section="Vender" data-dur="7">
+  <div class="head" style="max-width:1100px">
+    <span class="eyebrow" data-r><i style="--c:var(--blue)"></i>Origem do contato</span>
+    <h2 class="t-l split">Você sabe de qual anúncio veio cada cliente.</h2>
+  </div>
+  <div class="orig" id="orig">
+    <div class="rail"><b></b></div>
+    <div class="ocard"><span class="tiny">Instagram · patrocinado</span><div class="ad-img"><span>Brunch de domingo</span></div><span class="small">Ateliê Café · reserve pelo WhatsApp</span><span class="ad-btn"><svg class="ic s"><use href="#i-wa"/></svg>Enviar mensagem</span></div>
+    <div class="ocard"><span class="tiny">Primeira mensagem</span><div class="b out" style="align-self:flex-end;max-width:100%;font-size:15px">Olá! Quero mais informações.<span class="tm">10:02</span></div><span class="ref"><svg class="ic s"><use href="#i-tag"/></svg>a Meta diz qual anúncio foi</span><div class="b in" style="max-width:100%;font-size:15px;background:var(--panel)">Oi! Que bom que você chamou. O que quer saber primeiro?<span class="tm">10:02</span></div></div>
+    <div class="ocard"><span class="tiny">No CRM</span><div class="row g12" style="align-items:center"><img src="media/people/marina.webp" alt="" style="width:46px;height:46px;border-radius:99px;object-fit:cover"><div><b style="font-size:16px">Marina Albuquerque</b><div class="small">Origem: anúncio “Brunch de domingo”</div></div></div><div class="deal-mini"><b>Evento corporativo · 60 pessoas</b><div class="row"><span class="dotc" style="--c:var(--amber)"></span>Em conversa<span>·</span>R$ 4.800<span>·</span>Instagram</div></div></div>
+  </div>
+  <div class="grid-3 mt40">
+    <p class="body" data-r><b>Clique para o WhatsApp</b> de anúncio no Instagram ou no Facebook: a origem chega na primeira mensagem.</p>
+    <p class="body" data-r><b>Link rastreado e página pública</b> contam a visita e marcam quem veio por eles.</p>
+    <p class="body" data-r><b>O negócio nasce com a origem,</b> e o funil mostra quanto cada canal trouxe.</p>
+  </div>
+</section>
+
+<!-- 11 · DISPAROS ───────────────────────────────────────── -->
+<section class="slide" id="s-bcast" data-title="Traga de volta quem já comprou" data-section="Vender" data-dur="6">
+  <div class="feat">
+    <div class="txt">
+      <span class="eyebrow" data-r><i style="--c:var(--teal)"></i>Disparos</span>
+      <h2 class="t-m split mt16">Traga de volta quem já comprou.</h2>
+      <ul class="bul">
+        <li data-r><span>Uma mensagem aprovada pela Meta <b>para toda a sua base</b>, ou só para uma etiqueta.</span></li>
+        <li data-r><span>Quem <b>recebeu, leu e respondeu</b>, em cada disparo.</span></li>
+        <li data-r><span>A resposta <b>cai no agente</b>, que continua a conversa.</span></li>
+      </ul>
+    </div>
+    <figure class="show" data-zoom>
+      <img class="show-bg" src="media/backdrops/broadcast.webp" alt="" data-depth="1">
+      <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><video muted playsinline loop preload="none" data-src="media/film/broadcast.mp4" poster="media/film/broadcast.webp"></video><div class="win-prog"><b></b></div></div></div></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 12 · PROSPECÇÃO ─────────────────────────────────────── -->
+<section class="slide" id="s-prospect" data-title="E vai atrás de cliente novo" data-section="Crescer" data-dur="6.5">
+  <div class="feat rev">
+    <div class="txt">
+      <span class="eyebrow" data-r><i style="--c:var(--green)"></i>Radar e campanhas</span>
+      <h2 class="t-m split mt16">E vai atrás de cliente novo.</h2>
+      <ul class="bul">
+        <li data-r><span>O <b>Radar</b> acha no Google as empresas que combinam com o que você vende e lê cada uma.</span></li>
+        <li data-r><span>As aprovadas recebem a primeira mensagem, <b>com travas</b> que protegem o seu número.</span></li>
+        <li data-r><span>Quem responde conversa com o <b>SDR de IA</b>, que passa para você na hora certa.</span></li>
+      </ul>
+    </div>
+    <figure class="show" data-zoom>
+      <img class="show-bg" src="media/backdrops/radar.webp" alt="" data-depth="1">
+      <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><video muted playsinline loop preload="none" data-src="media/film/radar.mp4" poster="media/film/radar.webp"></video><div class="win-prog"><b></b></div></div></div></div>
+    </figure>
+  </div>
+  <div class="pip" style="left:640px;bottom:40px;width:380px" data-r="right" data-delay="0.9"><div data-depth="3"><div class="win" data-zoom><div class="win-bar" style="height:28px"><div class="lights"><i></i><i></i><i></i></div></div><video muted playsinline loop preload="none" data-src="media/film/campaign.mp4" poster="media/film/campaign.webp"></video></div></div></div>
+</section>
+
+<!-- 13 · INTELIGÊNCIA ───────────────────────────────────── -->
+<section class="slide" id="s-insights" data-title="Onde estou perdendo cliente?" data-section="Crescer" data-dur="7">
+  <div class="feat">
+    <div class="txt">
+      <span class="eyebrow" data-r><i style="--c:var(--violet)"></i>Copiloto</span>
+      <h2 class="t-m split mt16">Pergunte em português. A Zeyn lê as conversas.</h2>
+      <ul class="bul">
+        <li data-r><span>Mostra <b>quem veio comprar e não decidiu</b>, quem ainda espera resposta e quanto vale.</span></li>
+        <li data-r><span>Leva <b>direto à conversa</b>, com a resposta sugerida.</span></li>
+        <li data-r><span>Prepara disparos e ajustes; <b>quem confirma é você</b>.</span></li>
+      </ul>
+    </div>
+    <figure class="show" data-zoom>
+      <img class="show-bg" src="media/backdrops/insights.webp" alt="" data-depth="1">
+      <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><video muted playsinline loop preload="none" data-src="media/film/insights.mp4" poster="media/film/insights.webp"></video><div class="win-prog"><b></b></div></div></div></div>
+    </figure>
+  </div>
+  <div class="ask" data-r="scale" data-delay="0.7"><span data-type data-delay="0.9">Onde estou perdendo cliente?</span></div>
+</section>
+
+<!-- 14 · TUDO NUM LUGAR ─────────────────────────────────── -->
+<section class="slide mid" id="s-all" data-title="Tudo num lugar só" data-section="Crescer" data-dur="6">
+  <div class="head" style="max-width:1100px">
+    <span class="eyebrow" data-r><i style="--c:var(--ink)"></i>Uma plataforma</span>
+    <h2 class="t-l split">Tudo o que o WhatsApp da empresa precisa, num lugar só.</h2>
+  </div>
+  <div class="bento">
+    <div class="tile big" data-r="scale"><div class="orb" style="--sz:56px"></div><div><b style="font-size:28px;font-weight:400;letter-spacing:-.02em">Agente de IA</b><p style="font-size:15px">Responde, agenda, qualifica, consulta o catálogo, monta pedido e cotação, e lembra de cada cliente. Conversa com o seu sistema por API e webhooks.</p></div></div>
+    <div class="tile" data-r><div class="ico"><svg class="ic"><use href="#i-chat"/></svg></div><div><b>Caixa de entrada</b><p>Departamentos e rodízio</p></div></div>
+    <div class="tile" data-r><div class="ico"><svg class="ic"><use href="#i-cal"/></svg></div><div><b>Agenda</b><p>Marca e lembra</p></div></div>
+    <div class="tile wide" data-r style="background:var(--ink);color:#fff"><div class="kanban"><div class="col"><i></i><i></i><i class="lit"></i></div><div class="col"><i></i><i class="lit"></i></div><div class="col"><i class="lit"></i><i></i><i></i><i></i></div><div class="col"><i></i></div></div><div><b>Negócios</b><p style="color:#A9A6A0">Funis que se organizam sozinhos</p></div></div>
+    <div class="tile" data-r><div class="ico"><svg class="ic"><use href="#i-zap"/></svg></div><div><b>Automações</b><p>Palavra, anúncio, boas-vindas</p></div></div>
+    <div class="tile" data-r><div class="ico"><svg class="ic"><use href="#i-send"/></svg></div><div><b>Disparos</b><p>Para a sua base</p></div></div>
+    <div class="tile photo" data-r><div class="ico"><svg class="ic"><use href="#i-radar"/></svg></div><div><b>Radar</b><p>Cliente novo no Google</p></div></div>
+    <div class="tile" data-r><div class="ico"><svg class="ic"><use href="#i-spark"/></svg></div><div><b>Copiloto</b><p>Pergunte às conversas</p></div></div>
+      </div>
+</section>
+
+<!-- 15 · OFICIAL ────────────────────────────────────────── -->
+<section class="slide mid" id="s-official" data-title="No WhatsApp oficial" data-section="Confiança" data-dur="5.5">
+  <div class="head" style="max-width:1150px">
+    <span class="eyebrow" data-r><i style="--c:var(--green)"></i>Confiança</span>
+    <h2 class="t-l split">Na API oficial da Meta. Sem QR code, sem gambiarra.</h2>
+  </div>
+  <div class="official">
+    <div class="card tone" data-r><span class="ico"><svg class="ic"><use href="#i-phone"/></svg></span><div><h4>O número continua no seu celular</h4><p>O app do WhatsApp Business segue funcionando ao lado. O que você digita no celular aparece na conversa, e o agente sabe que você assumiu.</p></div></div>
+    <div class="card tone" data-r><span class="ico"><svg class="ic"><use href="#i-shield"/></svg></span><div><h4>Conexão oficial, em minutos</h4><p>Pelo cadastro da própria Meta. Nada de aparelho ligado, conexão que cai ou automação não autorizada.</p></div></div>
+    <div class="card tone" data-r><span class="ico"><svg class="ic"><use href="#i-lock"/></svg></span><div><h4>Cada um vê o que precisa</h4><p>Perfis para gestor, atendente e consulta. Os dados ficam em servidor no Brasil.</p></div></div>
+    <div class="card tone" data-r><span class="ico"><svg class="ic"><use href="#i-money"/></svg></span><div><h4>Sem margem nas mensagens</h4><p>O que a Meta cobra vai direto para a conta da sua empresa, pela tabela dela.</p></div></div>
+  </div>
+</section>
+
+<!-- 16 · PLANOS ─────────────────────────────────────────── -->
+<section class="slide mid" id="s-plans" data-title="Planos" data-section="Planos" data-dur="6.5">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="head">
+      <span class="eyebrow" data-r><i style="--c:var(--accent)"></i>Planos</span>
+      <h2 class="t-l split">Comece de graça. Ligue quando quiser.</h2>
+    </div>
+    <p class="small" data-r style="max-width:330px;text-align:right">7 dias de teste nos planos pagos · sem fidelidade · mensagens da Meta à parte, direto na sua conta.</p>
+  </div>
+  <div class="plans">
+    <div class="plan hoverable" data-r><h4>Raio-x</h4><div class="price">Grátis</div><ul><li><svg class="ic s"><use href="#i-check"/></svg>Lê o histórico do WhatsApp</li><li><svg class="ic s"><use href="#i-check"/></svg>Monta o agente, pausado</li><li><svg class="ic s"><use href="#i-check"/></svg>Leitura semanal por e-mail</li><li><svg class="ic s"><use href="#i-check"/></svg>Radar: 10 empresas por dia</li></ul><span class="note2">Sem cartão.</span></div>
+    <div class="plan hoverable" data-r><h4>Starter</h4><div class="price"><span data-count="127" data-prefix="R$ ">R$ 0</span><small>/mês</small></div><ul><li><svg class="ic s"><use href="#i-check"/></svg>800 respostas de IA por mês</li><li><svg class="ic s"><use href="#i-check"/></svg>1.000 contatos</li><li><svg class="ic s"><use href="#i-check"/></svg>2 pessoas na equipe</li></ul><span class="note2">Para começar a atender.</span></div>
+    <div class="plan hi hoverable" data-r><h4>Pro</h4><div class="price"><span data-count="247" data-prefix="R$ ">R$ 0</span><small>/mês</small></div><ul><li><svg class="ic s"><use href="#i-check"/></svg>3.000 respostas de IA por mês</li><li><svg class="ic s"><use href="#i-check"/></svg>5.000 contatos</li><li><svg class="ic s"><use href="#i-check"/></svg>5 pessoas na equipe</li><li><svg class="ic s"><use href="#i-check"/></svg>Exportação em CSV</li></ul><span class="note2">Para a equipe toda.</span></div>
+    <div class="plan hoverable" data-r><h4>Agency</h4><div class="price"><span data-count="497" data-prefix="R$ ">R$ 0</span><small>/mês</small></div><ul><li><svg class="ic s"><use href="#i-check"/></svg>15.000 respostas de IA por mês</li><li><svg class="ic s"><use href="#i-check"/></svg>Contatos ilimitados</li><li><svg class="ic s"><use href="#i-check"/></svg>15 pessoas na equipe</li><li><svg class="ic s"><use href="#i-check"/></svg>Até 15 empresas na carteira</li></ul><span class="note2">Para agências e redes.</span></div>
+  </div>
+</section>
+
+<!-- 17 · FIM ────────────────────────────────────────────── -->
+<section class="slide dark mid" id="s-end" data-title="Comece pelo raio-x" data-section="Planos" data-dur="5">
+  <span class="eyebrow" data-r><i style="--c:var(--accent)"></i>Próximo passo</span>
+  <h2 class="end-big split mt24">Comece pelo raio-x<br>do seu WhatsApp.</h2>
+  <p class="lead mt32" data-r style="max-width:760px;font-size:23px">Grátis e sem cartão: conecte o número, a Zeyn lê o histórico e monta o agente. Você confere e liga quando quiser.</p>
+  <div class="row mt40" data-r style="align-items:center;gap:16px"><span class="btn btn-accent" style="height:54px;font-size:17px">zeyn.app.br<svg class="ic s trail"><use href="#i-arrow"/></svg></span><span class="row g12" style="align-items:center;font-size:18px;margin-left:12px"><svg style="width:22px;height:24px;fill:#fff"><use href="#logo"/></svg>Zeyn</span></div>
+  <div class="fan" aria-hidden="true"><div class="fw" style="top:0px;left:150px" data-r="right" data-delay="0.5"><div data-depth="1"><div data-float="8"><div class="fw-t" style="--r:-3deg"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><img class="shot" src="media/film/inbox.webp" alt=""></div></div></div></div></div><div class="fw" style="top:170px;left:40px" data-r="right" data-delay="0.65"><div data-depth="2"><div data-float="10"><div class="fw-t" style="--r:2deg"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><img class="shot" src="media/film/deals.webp" alt=""></div></div></div></div></div><div class="fw" style="top:340px;left:170px" data-r="right" data-delay="0.8"><div data-depth="3"><div data-float="12"><div class="fw-t" style="--r:-1deg"><div class="win"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.zeyn.app.br</div><div class="sp"></div></div><img class="shot" src="media/film/automations.webp" alt=""></div></div></div></div></div></div>
+</section>
+
+<!-- FILME · FECHO ───────────────────────────────────────── -->
+<section class="slide mid" id="f-close" data-film="only" data-title="Feita com uma skill" data-section="Planos" data-dur="5">
+  <span class="eyebrow" data-r><i style="--c:var(--violet)"></i>Como isso foi feito</span>
+  <h2 class="t-xl split mt24">Esta apresentação é uma página HTML.</h2>
+  <div style="display:grid;grid-template-columns:1fr 760px;gap:56px;margin-top:48px;align-items:start">
+    <div class="col"><p class="lead" data-r style="font-size:24px">Animada com GSAP, com as telas reais do produto, e montada pelo Claude com uma skill. Um arquivo só, abre em qualquer navegador, até sem internet.</p>
+    <div class="row mt32" data-r style="gap:10px"><span class="chip tone" style="height:40px;font-size:15px">apresentacao-html</span><span class="chip tone" style="height:40px;font-size:15px">GSAP</span><span class="chip tone" style="height:40px;font-size:15px">Claude Code</span></div></div>
+    <div class="code" data-r="scale"><div class="code-bar"><i></i><i></i><i></i><span>index.html</span></div><div class="code-in"><div data-r="left" data-delay="0.5"><span class="tg">&lt;section</span> <span class="at">class</span>=<span class="st">"slide"</span> <span class="at">data-title</span>=<span class="st">"Capa"</span><span class="tg">&gt;</span></div><div data-r="left" data-delay="0.6799999999999999">&nbsp;&nbsp;<span class="tg">&lt;h1</span> <span class="at">class</span>=<span class="st">"split"</span><span class="tg">&gt;</span>Seu WhatsApp, atendido…<span class="tg">&lt;/h1&gt;</span></div><div data-r="left" data-delay="0.86">&nbsp;&nbsp;<span class="tg">&lt;figure</span> <span class="at">class</span>=<span class="st">"show"</span> <span class="at">data-zoom</span><span class="tg">&gt;</span></div><div data-r="left" data-delay="1.04">&nbsp;&nbsp;&nbsp;&nbsp;<span class="tg">&lt;video</span> <span class="at">data-src</span>=<span class="st">"media/film/agent.mp4"</span><span class="tg">&gt;</span></div><div data-r="left" data-delay="1.22">&nbsp;&nbsp;<span class="tg">&lt;/figure&gt;</span></div><div data-r="left" data-delay="1.4"><span class="tg">&lt;/section&gt;</span></div><div data-r="left" data-delay="1.58"><span class="cm">// e o motor faz o resto: GSAP, vídeo, tela cheia</span></div></div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- Roteiros das conversas (o motor toca com [data-chat]). -->
+<script type="application/json" id="chat-salao">[
+  {"who":"me","text":"Oi! Tem horário pra corte no sábado de manhã?","time":"21:14","gap":0.3},
+  {"who":"typing","dur":0.8,"step":0},{"who":"typing","dur":0.9,"step":1},
+  {"who":"them","text":"Tem sim: 9h ou 10h30. Qual fica melhor?","time":"21:14"},
+  {"who":"me","text":"10h30","time":"21:15","gap":1.4},
+  {"who":"typing","dur":0.8,"step":2},{"who":"typing","dur":0.8,"step":3},
+  {"who":"them","text":"Marcado: corte no sábado às 10h30. Te mando um lembrete antes do horário.","time":"21:15"},
+  {"who":"event","text":"Horário marcado · sábado, 10:30","gap":0.8}
+]</script>
+<script type="application/json" id="chat-imob">[
+  {"who":"me","text":"Vi o apartamento de 2 quartos em Pinheiros. Ainda está disponível?","time":"19:02","gap":0.3},
+  {"who":"typing","dur":0.8,"step":0},{"who":"typing","dur":0.8,"step":1},
+  {"who":"them","text":"Está. Você procura para morar ou investir, e para quando seria a mudança?","time":"19:02"},
+  {"who":"me","text":"Para morar, até março.","time":"19:03","gap":1.4},
+  {"who":"typing","dur":0.8,"step":2},{"who":"typing","dur":0.8,"step":3},
+  {"who":"them","text":"Perfeito. Vou passar você para a nossa corretora, que te chama em seguida para marcar a visita.","time":"19:03"},
+  {"who":"event","text":"Com a equipe de Vendas · lead quente","gap":0.8}
+]</script>
+<script type="application/json" id="chat-deliv">[
+  {"who":"me","text":"Ainda dá tempo de pedir a marmita de hoje?","time":"11:20","gap":0.3},
+  {"who":"typing","dur":0.8,"step":0},{"who":"typing","dur":0.8,"step":1},
+  {"who":"them","text":"Dá, sim. Hoje é frango assado com arroz, feijão e salada, R$ 26. Quantas?","time":"11:20"},
+  {"who":"me","text":"Duas, pra retirar 12h30","time":"11:21","gap":1.4},
+  {"who":"typing","dur":0.8,"step":2},{"who":"typing","dur":0.8,"step":3},
+  {"who":"them","text":"Anotei duas marmitas para retirar às 12h30. O caixa confirma com você agora.","time":"11:21"},
+  {"who":"event","text":"Pedido com o caixa · 2 marmitas, 12:30","gap":0.8}
+]</script>
+<script type="application/json" id="chat-clin">[
+  {"who":"me","text":"Boa tarde. Vocês fazem clareamento? Quanto custa?","time":"15:40","gap":0.3},
+  {"who":"typing","dur":1.2,"step":0},
+  {"who":"them","text":"Fazemos. O valor sai na avaliação, que é gratuita e leva 20 minutos. Quer marcar?","time":"15:40"},
+  {"who":"me","text":"Quero, pode ser quinta à tarde?","time":"15:41","gap":1.4},
+  {"who":"typing","dur":0.8,"step":1},{"who":"typing","dur":0.8,"step":2},
+  {"who":"them","text":"Quinta às 14h está livre e já ficou marcada. Te lembro antes do horário.","time":"15:41"},
+  {"who":"event","text":"Avaliação marcada · quinta, 14:00","gap":0.8}
+]</script>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script>if(!window.gsap){document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"><\/script><script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"><\/script>')}</script>
+<script src="deck.js"></script>
+<script>
+/* Cenas desta apresentação. O motor chama enter/leave pelo id do slide. */
+(() => {
+  const { gsap } = window;
+  const RM = Deck.rm;
+
+  /* Abertura do filme: o risco atravessa a palavra. */
+  Deck.scene("f-open", {
+    enter() {
+      gsap.fromTo("#pp", { "--k": 0 }, { "--k": 1, duration: RM ? 0 : 0.7, delay: RM ? 0 : 1.2, ease: "power3.inOut" });
+    },
+  });
+
+  /* Problema: as mensagens chegam de madrugada; a Lia responde cada uma. */
+  const NOTES = [
+    ["23:47", "Rafaela", "Oi, vocês abrem amanhã?"],
+    ["23:52", "Marcos", "Quanto custa o brunch para 4?"],
+    ["00:13", "Juliana", "Tem horário sábado de manhã?"],
+    ["06:58", "Paulo", "Vocês fazem encomenda de bolo?"],
+    ["07:21", "Carla", "Aceitam pix?"],
+  ];
+  Deck.scene("s-problem", {
+    enter() {
+      const box = document.getElementById("pb-notes");
+      const count = document.getElementById("pb-count");
+      const clock = document.getElementById("pb-clock");
+      box.innerHTML = "";
+      count.textContent = "0";
+      this.tl?.kill();
+      const tl = gsap.timeline({ delay: RM ? 0 : 0.9 });
+      this.tl = tl;
+      NOTES.forEach(([time, who, text], k) => {
+        tl.call(() => {
+          const n = document.createElement("div");
+          n.className = "note";
+          n.innerHTML = `<span class="wa"><svg class="ic" style="color:#fff"><use href="#i-wa"/></svg></span><div><b>${who}<em>${time}</em></b>${text}<span class="ok"><svg class="ic s"><use href="#i-check"/></svg>Lia respondeu às ${time}</span></div>`;
+          box.prepend(n);
+          clock.textContent = time;
+          count.textContent = String(k + 1);
+          if (!RM) gsap.fromTo(n, { y: -16, autoAlpha: 0, scale: 0.97 }, { y: 0, autoAlpha: 1, scale: 1, duration: 0.45 });
+        }, null, k * (RM ? 0 : 0.75));
+      });
+      tl.call(() => {
+        const notes = [...box.children].reverse();
+        notes.forEach((n, k) => gsap.delayedCall(RM ? 0 : k * 0.28, () => n.classList.add("done")));
+        gsap.to(count, { scale: 0, duration: RM ? 0 : 0.35, delay: RM ? 0 : notes.length * 0.28, ease: "back.in(2)" });
+      }, null, RM ? 0 : NOTES.length * 0.75 + 0.6);
+    },
+    leave() {
+      this.tl?.kill();
+      gsap.set("#pb-count", { scale: 1 });
+    },
+  });
+
+  /* Origem: o ponto corre do anúncio até o cartão no CRM. */
+  Deck.scene("s-origin", {
+    enter(s) {
+      const cards = s.querySelectorAll(".ocard");
+      const dot = s.querySelector(".rail b");
+      if (RM) return gsap.set(cards, { autoAlpha: 1 });
+      gsap.set(dot, { left: "0%" });
+      this.tl = gsap
+        .timeline({ delay: 0.5 })
+        .fromTo(cards[0], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6 })
+        .to(dot, { left: "50%", duration: 0.9, ease: "power2.inOut" })
+        .fromTo(cards[1], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6 }, "-=0.3")
+        .to(dot, { left: "100%", duration: 0.9, ease: "power2.inOut" })
+        .fromTo(cards[2], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6 }, "-=0.3");
+    },
+    leave() {
+      this.tl?.kill();
+    },
+  });
+
+  /* Negócios no bento: os cartões acesos trocam de coluna. */
+  Deck.scene("s-all", {
+    enter(s) {
+      if (RM) return;
+      const lit = s.querySelectorAll(".kanban i");
+      this.tw = gsap.to(lit, { backgroundColor: "#2A2927", duration: 0.3, stagger: { each: 0.25, repeat: -1, yoyo: true, from: "random" } });
+    },
+    leave() {
+      this.tw?.revert();
+    },
+  });
+})();
+</script>
+</body>
+</html>

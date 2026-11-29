@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nome do produto · Apresentação</title>
+<meta name="description" content="Uma frase sobre o que o produto faz e para quem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="deck.css">
+<style>
+/* Estilos só desta apresentação. Os que se repetem estão em deck.css. */
+.feat{display:grid;grid-template-columns:420px 1fr;gap:64px;height:100%}
+.feat > .txt{align-self:center}
+.feat .show{align-self:end;margin:0 -96px -60px 0;border-radius:24px 0 0 0}
+.feat .show-in{padding:56px 0 0 64px}
+.feat .win{border-radius:14px 0 0 0}
+.feat.rev{grid-template-columns:1fr 420px}
+.feat.rev > .txt{order:2}
+.feat.rev .show{margin:0 0 -60px -96px;border-radius:0 24px 0 0}
+.feat.rev .show-in{padding:56px 64px 0 0}
+.feat.rev .win{border-radius:0 14px 0 0}
+.feat .bul{margin-top:30px}
+.over{position:absolute;z-index:5;display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 24px 50px -16px rgb(18 18 17/.35),0 4px 12px -4px rgb(18 18 17/.15);font-size:14.5px;white-space:nowrap}
+.over small{display:block;font-size:12.5px;color:var(--muted)}
+#s-capa{padding:0}
+.cap-txt{position:absolute;left:96px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center;gap:26px;z-index:2}
+.cap-show{position:absolute;right:0;top:64px;width:860px;height:836px;border-radius:28px 0 0 0}
+.cap-show .show-in{padding:64px 0 0 70px}
+.cap-show .win{border-radius:14px 0 0 0}
+.cap-phone{position:absolute;left:712px;top:430px;transform:rotate(-4deg);z-index:4}
+.cap-phone .phone{width:300px;height:600px;border-radius:40px;padding:9px}
+.stat .n{font-size:96px;line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.stat .bar{height:8px;border-radius:99px;background:var(--panel);overflow:hidden;margin:16px 0 12px}
+.stat .bar b{display:block;height:100%;width:0;border-radius:99px;background:var(--ink)}
+.use{display:grid;grid-template-columns:330px 1fr;gap:56px;align-items:center;margin-top:28px}
+.use .phone{width:330px;height:620px;border-radius:42px;padding:10px}
+.view{border-radius:22px;padding:34px;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;color:#fff;overflow:hidden}
+.view h3{font-size:40px;font-weight:400;letter-spacing:-.025em}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;margin-top:36px}
+.tile{background:var(--panel);border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.tile b{font-size:17px;font-weight:500}
+.tile p{font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:4px}
+.tile .ico{background:#fff}
+.tile.big{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fff}
+.tile.big p{color:#A9A6A0}
+.tile.wide{grid-column:span 2}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.plan{border-radius:22px;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:18px;min-height:360px}
+.plan .price{font-size:52px;letter-spacing:-.04em;line-height:1}
+.plan .price small{font-size:16px;color:var(--muted);letter-spacing:0;margin-left:4px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-2)}
+.plan li{display:flex;gap:10px}
+.plan.hi{background:var(--ink);color:#fff}.plan.hi ul{color:#D6D3CD}
+.film-big{font-size:150px;line-height:.92;letter-spacing:-.05em;font-weight:500}
+.strike{position:relative;display:inline-block}
+.strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:10px;border-radius:6px;background:var(--accent);transform:scaleX(var(--k,0));transform-origin:left}
+</style>
+</head>
+<!-- data-brand: nome na barra. data-wipe: cortina de capítulo ao mudar de seção. -->
+<body data-brand="Produto" data-wipe>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Troque pelo logo (um <path> com fill="currentColor" funciona em fundo claro e escuro). -->
+    <symbol id="logo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2.5L4.5 14H11l-1 7.5L18.5 10H12z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.8a8.3 8.3 0 0 1-12.2 7.3L4 20l1.1-4A8.3 8.3 0 1 1 20.5 11.8z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V5M15 20v-9M20 20v-4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.8 6-5.8s6 2.5 6 5.8M15.8 4.9a3.2 3.2 0 0 1 0 6.2M21 20c0-2.7-1.7-4.9-4.2-5.6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.7 4.8 4.8 1.7-4.8 1.7L12 16.5l-1.7-4.8L5.5 10l4.8-1.7z"/></symbol>
+  </defs>
+</svg>
+
+<div class="deck-device">
+<main class="deck-sheet">
+
+<!-- Só no vídeo (?filme): a abertura que prende nos 3 primeiros segundos. -->
+<section class="slide dark mid" id="f-open" data-film="only" data-title="Abertura do vídeo" data-section="Abertura" data-dur="4.5">
+  <span class="eyebrow" data-r><i style="--c:var(--accent)"></i>Um aviso antes de começar</span>
+  <h1 class="film-big mt24">O <span class="strike" id="pp">PowerPoint</span><br>morreu.</h1>
+  <p class="lead mt32" data-r style="font-size:26px;max-width:900px">O que você vai ver não é um slide. É uma página.</p>
+</section>
+
+<!-- 1 · CAPA: frase forte à esquerda, o produto na vitrine, um celular por cima. -->
+<section class="slide" id="s-capa" data-title="Capa" data-section="Abertura" data-dur="6">
+  <div class="cap-txt">
+    <span class="eyebrow" data-r><i style="--c:var(--violet)"></i>Nome do produto</span>
+    <h1 class="t-hero split" style="font-size:76px">A frase que diz o que muda para quem usa.</h1>
+    <p class="lead" data-r style="max-width:540px">Uma linha que explica como, em palavras que o cliente usaria. Nada de jargão.</p>
+    <div class="row g12" data-r><span class="btn btn-accent">Ação principal<svg class="ic s trail"><use href="#i-arrow"/></svg></span><span class="btn btn-line">site.com.br</span></div>
+  </div>
+  <figure class="show cap-show">
+    <div class="show-bg mesh m1" data-depth="1"></div>
+    <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win" data-zoom>
+      <div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.produto.com</div><div class="sp"></div></div>
+      <!-- Troque o .mock pela gravação do produto: um <video> com muted, playsinline, loop, data-src e poster (references/components.md). -->
+      <div class="mock"><div class="mock-side"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="mock-main"><div class="mock-title"></div><div class="mock-kpis"><div><b>1.248</b><span></span></div><div><b>65%</b><span></span></div><div><b>6 min</b><span></span></div></div><div class="mock-chart"><i style="height:40%"></i><i style="height:62%"></i><i class="hi" style="height:80%"></i><i style="height:55%"></i><i style="height:70%"></i><i class="hi" style="height:92%"></i><i style="height:60%"></i></div></div></div>
+    </div></div></div>
+  </figure>
+  <div class="cap-phone" data-r="scale" data-delay="0.5"><div data-depth="3"><div class="phone"><div class="scr">
+    <div class="ph-top"><div class="ph-av">P</div><div><b>Produto</b><small>Conta comercial</small></div></div>
+    <div class="ph-body"><div class="b out">Uma pergunta real de cliente<span class="tm">23:47</span></div><div class="b in">A resposta que o produto dá, curta e útil.<span class="tm">23:47</span></div></div>
+  </div></div></div></div>
+</section>
+
+<!-- 2 · NÚMEROS: só dado com fonte. Contam ao entrar (data-count) e a barra cresce (data-w). -->
+<section class="slide mid" id="s-dados" data-title="O contexto em números" data-section="Abertura" data-dur="6">
+  <div class="head"><span class="eyebrow" data-r><i style="--c:var(--green)"></i>Ponto de partida</span><h2 class="t-l split">Uma frase que o número abaixo prova.</h2></div>
+  <div class="grid-3 mt40" style="gap:40px">
+    <div class="stat" data-r><span class="n" data-count="64" data-suffix="%">0%</span><div class="bar"><b data-w="64"></b></div><p class="small">o que esse número significa, em uma linha.</p></div>
+    <div class="stat" data-r><span class="n" data-count="3" data-suffix="x">0x</span><div class="bar"><b data-w="75"></b></div><p class="small">o segundo dado, com a mesma lógica.</p></div>
+    <div class="stat" data-r><span class="n" data-count="11.5" data-dec="1" data-suffix=" mil">0</span><div class="bar"><b data-w="40"></b></div><p class="small">o terceiro dado, com casa decimal.</p></div>
+  </div>
+  <p class="src mt40" data-r>Fonte: nome da pesquisa, quem fez, amostra e data. Sem fonte, o número não entra.</p>
+</section>
+
+<!-- 3 · RECURSO: texto à esquerda, o produto ancorado no canto (vitrine). -->
+<section class="slide" id="s-recurso" data-title="Um recurso" data-section="Como funciona" data-dur="6">
+  <div class="feat">
+    <div class="txt">
+      <span class="eyebrow" data-r><i style="--c:var(--orange)"></i>Nome do recurso</span>
+      <h2 class="t-m split mt16">O que o recurso resolve, numa frase.</h2>
+      <ul class="bul">
+        <li data-r><span><b>O que faz,</b> com o detalhe que importa.</span></li>
+        <li data-r><span>O segundo ponto, <b>com a palavra-chave em destaque</b>.</span></li>
+        <li data-r><span>O terceiro, e pare em três.</span></li>
+      </ul>
+    </div>
+    <figure class="show">
+      <div class="show-bg mesh m3" data-depth="1"></div>
+      <div class="show-in"><div class="win-wrap" data-depth="2"><div class="win" data-zoom>
+        <div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="ic"><use href="#i-lock"/></svg>app.produto.com</div><div class="sp"></div></div>
+        <div class="mock"><div class="mock-side"><i></i><i class="on"></i><i></i><i></i></div><div class="mock-main"><div class="mock-title"></div><div class="mock-rows"><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div><div><i></i><span></span><span></span></div></div></div></div>
+      </div></div></div>
+    </figure>
+  </div>
+  <!-- Um cartão flutuando por cima da vitrine: o "acontecimento" da tela. -->
+  <div class="over" style="left:470px;top:640px" data-r="left" data-delay="0.8"><div data-float class="row g12" style="align-items:center"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><div>Algo que aconteceu sozinho<small>com o detalhe que prova</small></div></div></div>
+</section>
+
+<!-- 4 · CONVERSA: o celular toca um roteiro e a lista ao lado acende passo a passo. -->
+<section class="slide" id="s-conversa" data-title="Uma conversa" data-section="Como funciona" data-dur="9">
+  <span class="eyebrow" data-r><i style="--c:var(--green)"></i>Ao vivo</span>
+  <h2 class="t-m split mt16">Uma conversa de verdade, do começo ao fim.</h2>
+  <div class="use">
+    <div class="phone"><div class="scr"><div class="ph-top"><div class="ph-av">P</div><div><b>Produto</b><small>assistente</small></div></div><div class="ph-body" data-chat="roteiro-1"></div><div class="ph-in"><span>Mensagem</span><i></i></div></div></div>
+    <div class="col g16"><span class="small">O que acontece por trás</span>
+      <ol class="trail" data-trail>
+        <li><span class="no">1</span><div><b>Entende o pedido</b><small>o detalhe que ele captou</small></div></li>
+        <li><span class="no">2</span><div><b>Consulta o sistema</b><small>o que encontrou</small></div></li>
+        <li><span class="no">3</span><div><b>Resolve</b><small>o que ficou feito</small></div></li>
+      </ol>
+      <div class="row" data-r><button class="btn btn-accent" data-chat-replay>Repetir a conversa</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · ABAS: uma vista por aba; data-auto troca sozinho até alguém clicar. -->
+<section class="slide" id="s-abas" data-title="Vistas por público" data-section="Como funciona" data-dur="8">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="head"><span class="eyebrow" data-r><i style="--c:var(--blue)"></i>Para cada um</span><h2 class="t-m split">A mesma ferramenta, o recorte de cada um.</h2></div>
+    <div class="tabs" data-tabs="vistas" data-auto="3.5" data-r><button>Gestor</button><button>Equipe</button><button>Cliente</button></div>
+  </div>
+  <div class="panels mt32" data-panels="vistas" style="height:460px">
+    <div class="view mesh m5"><h3>O que o gestor vê</h3><p class="lead" style="color:#DDD">Números da operação inteira.</p></div>
+    <div class="view mesh m2" style="color:var(--ink)"><h3>O que a equipe vê</h3><p class="lead">Só a fila dela.</p></div>
+    <div class="view mesh m3" style="color:var(--ink)"><h3>O que o cliente vê</h3><p class="lead">A resposta, na hora.</p></div>
+  </div>
+</section>
+
+<!-- 6 · GRADE: tudo o que o produto faz, num relance. -->
+<section class="slide mid" id="s-grade" data-title="Tudo num lugar" data-section="Por que nós" data-dur="6">
+  <div class="head"><span class="eyebrow" data-r><i style="--c:var(--ink)"></i>Uma plataforma</span><h2 class="t-l split">Tudo o que precisa, num lugar só.</h2></div>
+  <div class="bento">
+    <div class="tile big" data-r="scale"><div class="orb" style="--sz:56px"></div><div><b style="font-size:28px;font-weight:400">O recurso principal</b><p>A frase que explica por que ele é o centro.</p></div></div>
+    <div class="tile" data-r><span class="ico"><svg class="ic"><use href="#i-chat"/></svg></span><div><b>Recurso</b><p>Uma linha</p></div></div>
+    <div class="tile" data-r><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><div><b>Recurso</b><p>Uma linha</p></div></div>
+    <div class="tile wide mesh m4" data-r><span class="ico"><svg class="ic"><use href="#i-spark"/></svg></span><div><b>Recurso em destaque</b><p>Com fundo próprio</p></div></div>
+    <div class="tile" data-r><span class="ico"><svg class="ic"><use href="#i-users"/></svg></span><div><b>Recurso</b><p>Uma linha</p></div></div>
+    <div class="tile" data-r><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><div><b>Recurso</b><p>Uma linha</p></div></div>
+    <div class="tile" data-r><span class="ico"><svg class="ic"><use href="#i-lock"/></svg></span><div><b>Recurso</b><p>Uma linha</p></div></div>
+    <div class="tile" data-r><span class="ico"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Recurso</b><p>Uma linha</p></div></div>
+  </div>
+</section>
+
+<!-- 7 · PREÇO -->
+<section class="slide mid" id="s-preco" data-title="Planos" data-section="Planos" data-dur="6">
+  <div class="head"><span class="eyebrow" data-r><i style="--c:var(--accent)"></i>Planos</span><h2 class="t-l split">Comece pequeno. Cresça quando quiser.</h2></div>
+  <div class="plans">
+    <div class="plan hoverable" data-r><b>Básico</b><div class="price"><span data-count="97" data-prefix="R$ ">R$ 0</span><small>/mês</small></div><ul><li><svg class="ic s"><use href="#i-check"/></svg>O que inclui</li><li><svg class="ic s"><use href="#i-check"/></svg>O que inclui</li></ul></div>
+    <div class="plan hi hoverable" data-r><b>Pro</b><div class="price"><span data-count="197" data-prefix="R$ ">R$ 0</span><small>/mês</small></div><ul><li><svg class="ic s"><use href="#i-check"/></svg>Tudo do Básico</li><li><svg class="ic s"><use href="#i-check"/></svg>O diferencial</li></ul></div>
+    <div class="plan hoverable" data-r><b>Empresa</b><div class="price">Sob consulta</div><ul><li><svg class="ic s"><use href="#i-check"/></svg>Para quem tem volume</li></ul></div>
+  </div>
+</section>
+
+<!-- 8 · FIM -->
+<section class="slide dark mid" id="s-fim" data-title="Próximo passo" data-section="Planos" data-dur="5">
+  <span class="eyebrow" data-r><i style="--c:var(--accent)"></i>Próximo passo</span>
+  <h2 class="t-hero split mt24" style="font-size:96px">Uma frase que chama<br>para a ação.</h2>
+  <div class="row mt40" data-r><span class="btn btn-accent" style="height:54px;font-size:17px">site.com.br<svg class="ic s trail"><use href="#i-arrow"/></svg></span></div>
+</section>
+
+<section class="slide mid" id="f-close" data-film="only" data-title="Fecho do vídeo" data-section="Planos" data-dur="4.5">
+  <h2 class="t-xl split">Esta apresentação é uma página HTML.</h2>
+  <p class="lead mt24" data-r style="font-size:24px">Feita com GSAP e uma skill do Claude.</p>
+</section>
+
+</main>
+</div>
+
+<!-- Roteiro da conversa: me (cliente), them (produto), typing, event, tap. step acende o rastro. -->
+<script type="application/json" id="roteiro-1">[
+  {"who":"me","text":"Uma pergunta real de cliente","time":"21:14","gap":0.3},
+  {"who":"typing","dur":0.9,"step":0},{"who":"typing","dur":0.9,"step":1},
+  {"who":"them","text":"A resposta que resolve, com o dado que o sistema trouxe.","time":"21:14"},
+  {"who":"me","text":"Perfeito, pode fazer","time":"21:15","gap":1.4},
+  {"who":"typing","dur":0.9,"step":2},
+  {"who":"them","text":"Feito. O que ficou combinado, em uma linha.","time":"21:15","buttons":["Ótimo","Falar com alguém"]},
+  {"who":"event","text":"Registrado no sistema · 21:15","gap":0.8}
+]</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="deck.js"></script>
+<script>
+/* Cenas próprias: o que nenhum atributo resolve. */
+Deck.scene("f-open", {
+  enter() {
+    gsap.fromTo("#pp", { "--k": 0 }, { "--k": 1, duration: Deck.rm ? 0 : 0.7, delay: Deck.rm ? 0 : 1.2, ease: "power3.inOut" });
+  },
+});
+</script>
+</body>
+</html>

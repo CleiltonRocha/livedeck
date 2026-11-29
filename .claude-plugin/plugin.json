@@ -1,0 +1,10 @@
+{
+  "name": "apresentacao-html",
+  "version": "1.0.0",
+  "description": "Monta apresentações como páginas HTML animadas com GSAP, com as telas reais do produto, num arquivo só que abre offline, e grava o vídeo da apresentação rodando para as redes.",
+  "author": { "name": "Cleilton Rocha" },
+  "homepage": "https://cleiltonrocha.github.io/apresentacao-html/",
+  "repository": "https://github.com/CleiltonRocha/apresentacao-html",
+  "license": "MIT",
+  "keywords": ["apresentacao", "slides", "gsap", "html", "powerpoint", "pitch", "video"]
+}
