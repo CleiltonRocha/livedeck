@@ -1,6 +1,6 @@
 ---
 name: livedeck
-description: Cria apresentações em HTML que substituem o PowerPoint — uma página animada com GSAP, com as telas reais do produto gravadas em vídeo, fundos em gradiente com a interface por cima, conversas que se digitam sozinhas, abas, contadores, zoom e tela cheia sem controles. Entrega a pasta editável, um arquivo .html único que abre offline e, se pedirem, um vídeo horizontal ou vertical da apresentação rodando para Instagram, LinkedIn ou YouTube. Use sempre que pedirem apresentação, deck, slides, pitch, demo de produto, proposta comercial visual, material de vendas, apresentação a partir de um site ou de um material enviado, "apresentação animada", "em HTML", "com GSAP", "no lugar do PowerPoint/Keynote/Canva", ou um vídeo mostrando um produto em forma de slides — mesmo que não digam "HTML". Não use quando pedirem explicitamente um arquivo .pptx, .key ou Google Slides.
+description: Cria apresentações de slides em HTML que substituem o PowerPoint — uma página animada com GSAP, com as telas reais do produto, fundos em gradiente com a interface por cima, conversas que se digitam sozinhas, abas, contadores, zoom e tela cheia sem controles. O entregável é sempre a apresentação em slides: a pasta editável e um arquivo .html único que abre offline. Use sempre que pedirem apresentação, deck, slides, pitch, demo de produto, proposta comercial visual, material de vendas, apresentação a partir de um site ou de um material enviado, "apresentação animada", "em HTML", "com GSAP" ou "no lugar do PowerPoint/Keynote/Canva" — mesmo que não digam "HTML". Só exporte vídeo quando a pessoa pedir um vídeo com essas palavras. Não use quando pedirem explicitamente um arquivo .pptx, .key ou Google Slides.
 ---
 
 # livedeck — apresentações vivas em HTML
@@ -11,11 +11,15 @@ A base está pronta em `assets/template/` (motor, estilos e um exemplo de cada t
 
 ## O que entregar
 
+O resultado é **sempre uma apresentação de slides**. Não ofereça, não pergunte e não gere vídeo por conta própria: o MP4 é um extra que só existe quando a pessoa pede um vídeo com essas palavras.
+
 1. Uma pasta editável: `index.html`, `deck.css`, `deck.js` e `media/` (GSAP e fonte vêm de CDN; para editar sem internet, baixe-os para `vendor/` e troque os links).
 2. Um arquivo único (`scripts/build-portable.mjs … --cdn`) que abre sem internet: é o que a pessoa manda por e-mail ou leva num pen drive.
-3. Se pedirem vídeo: um MP4 gravado da própria apresentação (`scripts/record-deck-video.mjs`).
+3. Só se a pessoa pedir vídeo explicitamente: um MP4 gravado da própria apresentação (`scripts/record-deck-video.mjs`, seção 8).
 
 ## Antes de começar
+
+Para montar e conferir os slides bastam Node 18 ou mais novo, o Google Chrome e o Playwright. O ffmpeg só é necessário para gravar telas do produto ou exportar vídeo.
 
 Os scripts precisam de Node 18 ou mais novo, do ffmpeg no PATH, do Google Chrome e do Playwright instalado na pasta onde eles rodam (`npm i -D playwright`; fora de um projeto, crie uma pasta de trabalho com `npm init -y` antes). Confira com `node -v` e `ffmpeg -version` e instale o que faltar antes de gravar.
 
@@ -31,7 +35,9 @@ Uma apresentação boa precisa de conteúdo verdadeiro e de telas reais, e isso 
 - **O material que ela já tem:** logo, prints ou gravações de tela do produto, a apresentação antiga (PDF ou PPTX), a página de preços, textos de venda, números com fonte.
 - **O código do produto**, quando a conversa acontece dentro do projeto: leia o README e as telas, e grave o app rodando localmente.
 
-E duas perguntas que nenhum material responde: **para quem** é a apresentação (cliente final, empresa, órgão público, investidor) e **o que essa pessoa deve decidir no fim** (comprar, marcar uma demonstração, aprovar um contrato). Pergunte também se ela quer o vídeo para redes sociais e em qual formato, se isso não estiver claro.
+E duas perguntas que nenhum material responde: **para quem** é a apresentação (cliente final, empresa, órgão público, investidor) e **o que essa pessoa deve decidir no fim** (comprar, marcar uma demonstração, aprovar um contrato).
+
+Não pergunte se ela quer vídeo. Se ela não pediu vídeo, a entrega é só a apresentação.
 
 Se a primeira mensagem já trouxe o site, os arquivos ou o público, não pergunte de novo: comece com o que tem e peça só o que faltar. Produto atrás de login: peça que a pessoa mande prints ou grave as telas; nunca peça senha. Sem site e sem material (produto ainda em ideia): monte com a interface de exemplo (`.mock`) e os fundos `.mesh`, e diga que as telas são ilustração até chegar a real.
 
@@ -48,14 +54,14 @@ Escreva o roteiro como lista de títulos — cada título é uma frase completa 
 
 abertura forte → o problema de quem assiste → como o produto resolve (um recurso por slide, com a tela real) → prova (números, comparação, o que já funciona) → preço/plano → próximo passo.
 
-12 a 20 slides para uma apresentação; 8 a 12 cenas para um vídeo de 60 s.
+12 a 20 slides. (Só se pedirem vídeo: 8 a 12 cenas para 60 s.)
 
 ### 4. Material visual
 
-A apresentação vive das telas reais. Em ordem de preferência:
-1. **Gravação do produto** com `scripts/record-screens.mjs` (Playwright + ffmpeg; o cursor é desenhado na página). Ele grava qualquer endereço: o site público, o app rodando localmente ou um ambiente de demonstração. Grave um fluxo curto por recurso, 12 a 25 s. Veja o cabeçalho do script para o formato das cenas.
-2. **Captura estática** (`--stills` no mesmo script) quando a tela não tem movimento.
-3. **O que a pessoa mandou:** prints e gravações dela (converta vídeo para MP4 H.264 sem áudio com ffmpeg), imagens da landing page, a pasta de mídia do projeto.
+A apresentação vive das telas reais, mostradas dentro dos slides. Em ordem de preferência:
+1. **O que a pessoa mandou:** prints e gravações dela (converta vídeo para MP4 H.264 sem áudio com ffmpeg), imagens da landing page, a pasta de mídia do projeto.
+2. **Captura estática** das telas com `scripts/record-screens.mjs --stills`: é o padrão para montar os slides.
+3. **Gravação curta de uma tela** (o mesmo script, sem `--stills`; Playwright + ffmpeg, cursor desenhado na página) só quando um recurso precisa de movimento para ser entendido, e sempre como uma janela dentro de um slide, nunca como o entregável. Um fluxo de 12 a 25 s por recurso; veja o cabeçalho do script para o formato das cenas.
 4. **Interface de exemplo em CSS** (`.mock` no template) só enquanto não há a tela real; diga ao usuário que é ilustração.
 
 Fundos: foto de tinta/textura se houver; senão as malhas `.mesh.m1` a `.m5` (gradiente com grão), que já leem como tinta.
@@ -91,7 +97,9 @@ node <skill>/scripts/build-portable.mjs pasta/index.html "pasta/Nome da apresent
 
 `--cdn` baixa e embute o GSAP e a fonte; sem ele, o arquivo precisa de internet para animar. Vídeos deixam o arquivo grande (10 a 20 MB é normal); avise se passar de 25 MB, o limite comum de anexo.
 
-### 8. Vídeo (quando pedirem)
+### 8. Vídeo (só quando pedirem explicitamente)
+
+Pule esta seção se a pessoa não pediu um vídeo com essas palavras. A apresentação já está entregue nos passos 1 a 7.
 
 A apresentação tem um **modo filme** (`?filme`): sem barra, sem cursor do sistema, com os slides `data-film="only"` incluídos. Para redes sociais, abra com um slide `data-film="only"` que prende em 3 s (uma frase provocativa) e feche com outro que diga o que é aquilo.
 
