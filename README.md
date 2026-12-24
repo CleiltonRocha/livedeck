@@ -10,6 +10,8 @@
 
 <a href="https://cleiltonrocha.github.io/livedeck/"><img src="docs/preview.gif" alt="A apresentação da Zeyn rodando: títulos que entram linha a linha, a janela do app em perspectiva sobre fundo pintado, um celular digitando a conversa" width="100%"></a>
 
+**Sem instalar nada:** no [site do Live Deck](https://livedeck.cleiltonrocha.dev/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=skill) a IA cria a apresentação no navegador. A primeira é grátis.
+
 </div>
 
 ---
